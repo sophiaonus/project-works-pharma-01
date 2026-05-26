@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ralphones Pharmaceuticals — Quality Healthcare for Africa</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ivory: #E8F7F5;
+    --cream: #D4EFEC;
+    --charcoal: #0D2027;
+    --dark: #071418;
+    --ocean: #0E8A8A;
+    --ocean-bright: #1ECEBE;
+    --mint: #A8E6CF;
+    --teal-mid: #2AADA0;
+    --muted: #4A7A78;
+    --white: #FFFFFF;
+    --nav-height: 72px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark);
+    color: var(--ivory);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--ocean-bright);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(30,206,190,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease, width 0.3s, height 0.3s;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    transition: background 0.5s ease, border-bottom 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(7,20,24,0.95);
+    border-bottom: 1px solid rgba(30,206,190,0.2);
+    backdrop-filter: blur(16px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--ocean-bright); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 10px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: rgba(232,247,245,0.7);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--ocean-bright); }
+  .nav-cta {
+    font-size: 10px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--charcoal);
+    background: var(--ocean-bright); padding: 10px 24px;
+    text-decoration: none; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--mint); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh; min-height: 700px;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 65% 40%, rgba(14,138,138,0.22) 0%, transparent 55%),
+      radial-gradient(ellipse at 10% 80%, rgba(30,206,190,0.08) 0%, transparent 50%),
+      linear-gradient(160deg, #071418 0%, #0a2028 45%, #071418 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(30,206,190,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,206,190,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  /* The 3D art floats right in the hero */
+  .hero-art {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 620px;
+    height: 720px;
+    opacity: 0.92;
+    animation: floatArt 8s ease-in-out infinite;
+  }
+  @keyframes floatArt {
+    0%, 100% { transform: translateY(-50%) translateY(0px); }
+    50% { transform: translateY(-50%) translateY(-18px); }
+  }
+
+  /* Fade the art on the left edge so text reads clearly */
+  .hero-art-fade {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to right, #071418 18%, rgba(7,20,24,0.3) 48%, transparent 70%);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px 100px;
+    max-width: 680px;
+    animation: fadeUp 1.2s ease forwards;
+    opacity: 0; animation-delay: 0.3s;
+  }
+  .hero-eyebrow {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--ocean-bright); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px;
+    background: var(--ocean-bright);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300; line-height: 1.0;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .hero-title em { font-style: italic; color: var(--ocean-bright); }
+  .hero-sub {
+    font-size: 12px; font-weight: 300; letter-spacing: 1px;
+    line-height: 2; color: rgba(232,247,245,0.6);
+    max-width: 480px; margin-bottom: 48px;
+  }
+  .hero-actions { display: flex; gap: 20px; align-items: center; }
+
+  .btn-primary {
+    font-size: 10px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--charcoal);
+    background: var(--ocean-bright); padding: 16px 36px;
+    text-decoration: none; transition: all 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--mint); transform: translateY(-2px); }
+  .btn-ghost {
+    font-size: 10px; font-weight: 400; letter-spacing: 2.5px;
+    text-transform: uppercase; color: rgba(232,247,245,0.7);
+    text-decoration: none; display: inline-flex; align-items: center;
+    gap: 10px; transition: color 0.3s;
+  }
+  .btn-ghost::after { content: '→'; transition: transform 0.3s; }
+  .btn-ghost:hover { color: var(--ocean-bright); }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .scroll-indicator {
+    position: absolute; bottom: 36px; right: 80px;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8px; z-index: 2;
+    animation: fadeIn 2s ease 1.5s forwards; opacity: 0;
+  }
+  .scroll-indicator span {
+    font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+    writing-mode: vertical-rl; color: var(--ivory);
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--ocean-bright), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* STAT BAR */
+  .stat-bar {
+    background: var(--ocean-bright);
+    padding: 0 80px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 28px 0; border-right: 1px solid rgba(7,20,24,0.2);
+    padding-right: 40px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:not(:first-child) { padding-left: 40px; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 36px;
+    font-weight: 300; color: var(--charcoal); line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(13,32,39,0.65); font-weight: 500;
+  }
+
+  /* SECTIONS */
+  section { padding: 120px 80px; }
+  .section-eyebrow {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--ocean-bright); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block; width: 30px; height: 1px;
+    background: var(--ocean-bright);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px); font-weight: 300;
+    line-height: 1.1; color: var(--white); margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--ocean-bright); }
+  .section-body {
+    font-size: 12px; font-weight: 300; letter-spacing: 0.5px;
+    line-height: 2; color: rgba(232,247,245,0.55); max-width: 560px;
+  }
+
+  /* MISSION — split with art on right */
+  .mission {
+    background: #0a1e25;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; padding: 0;
+  }
+  .mission-text {
+    padding: 120px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .mission-visual {
+    position: relative; min-height: 580px;
+    background: linear-gradient(135deg, #061418 0%, #0d2530 50%, #061014 100%);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  /* The 3D art in mission panel — smaller */
+  .mission-art {
+    width: 380px; height: 460px;
+    opacity: 0.9;
+    animation: floatArt 10s ease-in-out infinite;
+  }
+  .mission-quote {
+    margin-top: 40px; padding-left: 24px;
+    border-left: 2px solid var(--ocean-bright);
+  }
+  .mission-quote p {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px;
+    font-weight: 300; font-style: italic;
+    color: rgba(232,247,245,0.8); line-height: 1.6;
+  }
+  .mission-quote cite {
+    display: block; margin-top: 12px;
+    font-family: 'Montserrat', sans-serif; font-size: 9px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ocean-bright); font-style: normal;
+  }
+
+  /* PRODUCTS */
+  .products { background: var(--dark); padding: 120px 80px; }
+  .products-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 72px;
+  }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .product-card {
+    position: relative; background: #0d2027;
+    overflow: hidden; cursor: none; transition: transform 0.4s ease;
+  }
+  .product-card:hover { transform: translateY(-6px); }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-card:hover .product-icon { transform: scale(1.1); }
+  .product-card-inner {
+    padding: 48px 40px; position: relative; z-index: 1;
+    height: 340px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .product-icon {
+    font-size: 48px; margin-bottom: 24px;
+    transition: transform 0.4s ease; display: block;
+  }
+  .product-category {
+    font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--ocean-bright); margin-bottom: 12px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 28px;
+    font-weight: 300; color: var(--white); line-height: 1.2; margin-bottom: 16px;
+  }
+  .product-desc {
+    font-size: 11px; font-weight: 300;
+    color: rgba(232,247,245,0.5); line-height: 1.8;
+  }
+  .product-link {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ocean-bright); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 24px; transition: gap 0.3s;
+  }
+  .product-link:hover { gap: 14px; }
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(30,206,190,0.07), rgba(14,138,138,0.1));
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  .product-card.featured {
+    background: linear-gradient(160deg, #0d2a30, #071820);
+    border: 1px solid rgba(30,206,190,0.2);
+  }
+
+  /* VALUES */
+  .values { background: #0a1e25; padding: 120px 80px; }
+  .values-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 48px; margin-top: 72px;
+  }
+  .value-item { display: flex; flex-direction: column; gap: 16px; }
+  .value-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 72px;
+    font-weight: 300; color: rgba(30,206,190,0.12); line-height: 1;
+  }
+  .value-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px;
+    font-weight: 300; color: var(--white); margin-top: -16px;
+  }
+  .value-body {
+    font-size: 11px; font-weight: 300;
+    color: rgba(232,247,245,0.5); line-height: 1.9;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--dark); padding: 120px 80px; overflow: hidden; }
+  .testimonials-track {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 72px;
+  }
+  .testimonial {
+    background: #0d2027; padding: 48px 40px;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif; font-size: 18px;
+    font-weight: 300; font-style: italic;
+    color: rgba(232,247,245,0.85); line-height: 1.7;
+  }
+  .testimonial-stars { color: var(--ocean-bright); font-size: 12px; letter-spacing: 3px; }
+  .testimonial-author {
+    display: flex; flex-direction: column; gap: 4px;
+    padding-top: 16px; border-top: 1px solid rgba(30,206,190,0.15);
+  }
+  .author-name { font-size: 11px; font-weight: 500; letter-spacing: 1px; color: var(--white); }
+  .author-role { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ocean-bright); }
+
+  /* CTA BAND — uses the art as background accent */
+  .cta-band {
+    background: var(--ocean-bright);
+    padding: 80px;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 48px;
+    position: relative; overflow: hidden;
+  }
+  .cta-band-art {
+    position: absolute; right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 340px; height: 380px; opacity: 0.18;
+    pointer-events: none;
+  }
+  .cta-band-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3.5vw, 46px); font-weight: 300;
+    color: var(--charcoal); line-height: 1.2; position: relative; z-index: 1;
+  }
+  .cta-band-title em { font-style: italic; }
+  .cta-band-actions { display: flex; gap: 16px; flex-shrink: 0; position: relative; z-index: 1; }
+  .btn-dark {
+    font-size: 10px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--white);
+    background: var(--charcoal); padding: 16px 36px;
+    text-decoration: none; transition: background 0.3s; display: inline-block;
+  }
+  .btn-dark:hover { background: #1a3a44; }
+  .btn-outline-dark {
+    font-size: 10px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--charcoal);
+    border: 1.5px solid var(--charcoal); padding: 16px 36px;
+    text-decoration: none; transition: all 0.3s; display: inline-block;
+  }
+  .btn-outline-dark:hover { background: var(--charcoal); color: var(--ocean-bright); }
+
+  /* FOOTER */
+  footer {
+    background: #040e11; padding: 80px 80px 40px;
+    border-top: 1px solid rgba(30,206,190,0.1);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 64px;
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 20px; }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px;
+    font-weight: 300; letter-spacing: 4px; text-transform: uppercase; color: var(--white);
+  }
+  .footer-logo span { color: var(--ocean-bright); }
+  .footer-tagline {
+    font-size: 11px; font-weight: 300;
+    color: rgba(232,247,245,0.4); line-height: 1.9; max-width: 280px;
+  }
+  .footer-address {
+    font-size: 11px; font-weight: 300;
+    color: rgba(232,247,245,0.4); line-height: 2;
+  }
+  .footer-col h4 {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--ocean-bright); margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a {
+    font-size: 11px; font-weight: 300; color: rgba(232,247,245,0.45);
+    text-decoration: none; transition: color 0.3s; letter-spacing: 0.5px;
+  }
+  .footer-col a:hover { color: var(--ocean-bright); }
+  .footer-bottom {
+    border-top: 1px solid rgba(232,247,245,0.06);
+    padding-top: 32px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 10px; letter-spacing: 1px; color: rgba(232,247,245,0.25); }
+  .footer-reg { font-size: 9px; letter-spacing: 1px; color: rgba(232,247,245,0.2); }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(30,206,190,0.3), transparent);
+    margin: 0 80px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 0.5; } }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+  .reveal-delay-4 { transition-delay: 0.6s; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Ral<span>phones</span></a>
+  <ul class="nav-links">
+    <li><a href="#mission">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#values">Values</a></li>
+    <li><a href="#testimonials">Partners</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+  <a href="#products" class="nav-cta">Our Products</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-art-fade"></div>
+
+  <!-- 3D Ocean Blue / Mint Glass Art in Hero -->
+  <svg class="hero-art" viewBox="0 0 680 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0d2a32" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#0d2a32" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="hs1" cx="38%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#4ECDC4"/>
+        <stop offset="30%" stop-color="#1A8B8A"/>
+        <stop offset="70%" stop-color="#0D5C7A"/>
+        <stop offset="100%" stop-color="#082D3F"/>
+      </radialGradient>
+      <radialGradient id="hss" cx="40%" cy="30%" r="55%">
+        <stop offset="0%" stop-color="#6BD4CC"/>
+        <stop offset="50%" stop-color="#2A9D8F"/>
+        <stop offset="100%" stop-color="#145C5A"/>
+      </radialGradient>
+      <radialGradient id="hs2" cx="42%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#7FDCD4"/>
+        <stop offset="25%" stop-color="#3BAF9F"/>
+        <stop offset="65%" stop-color="#0E7A8C"/>
+        <stop offset="100%" stop-color="#083040"/>
+      </radialGradient>
+      <radialGradient id="hrim" cx="75%" cy="75%" r="35%">
+        <stop offset="0%" stop-color="#A8E6CF" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="#A8E6CF" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="hd1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#D4F4F0" stop-opacity="0.55"/>
+        <stop offset="40%" stop-color="#B0E8E0" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="#7FCCCA" stop-opacity="0.12"/>
+      </linearGradient>
+      <linearGradient id="hd2" x1="0" y1="0" x2="1" y2="0.5">
+        <stop offset="0%" stop-color="#E8FAF8" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#A0D8D4" stop-opacity="0.2"/>
+      </linearGradient>
+      <linearGradient id="hd3" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#CCF0EC" stop-opacity="0.5"/>
+        <stop offset="50%" stop-color="#8ACFC8" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#5BBCB4" stop-opacity="0.1"/>
+      </linearGradient>
+      <radialGradient id="hsh1" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#042A38" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#042A38" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="hsh2" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#042A38" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#042A38" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- TOP GROUP -->
+    <ellipse cx="310" cy="310" rx="200" ry="190" fill="url(#hsh1)" opacity="0.7"/>
+    <ellipse cx="310" cy="280" rx="230" ry="220" fill="url(#hd1)" stroke="#D0F0EC" stroke-width="1.5" stroke-opacity="0.7" transform="rotate(-12, 310, 280)"/>
+    <ellipse cx="280" cy="105" rx="62" ry="58" fill="url(#hss)" opacity="0.92"/>
+    <ellipse cx="290" cy="108" rx="62" ry="58" fill="url(#hrim)" opacity="0.55"/>
+    <ellipse cx="330" cy="278" rx="175" ry="175" fill="url(#hs1)"/>
+    <ellipse cx="290" cy="218" rx="52" ry="38" fill="#5CE4DC" opacity="0.28" transform="rotate(-15, 290, 218)"/>
+    <ellipse cx="295" cy="230" rx="35" ry="24" fill="#9FF4EE" opacity="0.18"/>
+    <ellipse cx="330" cy="278" rx="175" ry="175" fill="url(#hrim)" opacity="0.35"/>
+    <ellipse cx="310" cy="280" rx="230" ry="220" fill="url(#hd1)" stroke="#E8FAF8" stroke-width="2" stroke-opacity="0.85" transform="rotate(-12, 310, 280)" opacity="0.45"/>
+    <path d="M 95 195 A 230 220 0 0 1 525 195" fill="none" stroke="#EEFAF8" stroke-width="2.5" stroke-opacity="0.75" transform="rotate(-12, 310, 280)"/>
+    <!-- THIN DISC -->
+    <ellipse cx="370" cy="455" rx="180" ry="28" fill="url(#hd2)" stroke="#D8F5F2" stroke-width="1.5" stroke-opacity="0.8" transform="rotate(-8, 370, 455)"/>
+    <path d="M 192 430 A 180 28 0 0 1 548 430" fill="none" stroke="#EDFAF8" stroke-width="2" stroke-opacity="0.7" transform="rotate(-8, 370, 455)"/>
+    <!-- BOTTOM GROUP -->
+    <ellipse cx="375" cy="680" rx="220" ry="200" fill="url(#hsh2)" opacity="0.65"/>
+    <ellipse cx="370" cy="670" rx="250" ry="240" fill="url(#hd3)" stroke="#C8EDEA" stroke-width="1.5" stroke-opacity="0.65" transform="rotate(10, 370, 670)"/>
+    <ellipse cx="370" cy="672" rx="200" ry="200" fill="url(#hs2)"/>
+    <ellipse cx="328" cy="608" rx="60" ry="44" fill="#5CE4DC" opacity="0.25" transform="rotate(-10, 328, 608)"/>
+    <ellipse cx="335" cy="618" rx="38" ry="26" fill="#B0F0EA" opacity="0.16"/>
+    <ellipse cx="370" cy="672" rx="200" ry="200" fill="url(#hrim)" opacity="0.4"/>
+    <ellipse cx="370" cy="670" rx="250" ry="240" fill="url(#hd3)" stroke="#DFF7F4" stroke-width="2" stroke-opacity="0.8" transform="rotate(10, 370, 670)" opacity="0.4"/>
+    <path d="M 125 510 A 250 240 0 0 1 615 510" fill="none" stroke="#EEF9F7" stroke-width="2.5" stroke-opacity="0.7" transform="rotate(10, 370, 670)"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Africa's Pharmaceutical Leader</p>
+    <h1 class="hero-title">
+      Precision<br>Medicine for <em>Every</em><br>African Life
+    </h1>
+    <p class="hero-sub">
+      Ralphones Pharmaceuticals crafts quality, affordable medicines that transform patient outcomes — from Lagos to every corner of the continent.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#mission" class="btn-ghost">Our Mission</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item">
+    <span class="stat-num">2014</span>
+    <span class="stat-label">Founded in Lagos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">50+</span>
+    <span class="stat-label">Product Lines</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">11+</span>
+    <span class="stat-label">Healthcare Professionals</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Lives Improved</span>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-text">
+    <p class="section-eyebrow reveal">Our Purpose</p>
+    <h2 class="section-title reveal reveal-delay-1">
+      Bridging the Gap Between <em>Affordability</em> & Excellence
+    </h2>
+    <p class="section-body reveal reveal-delay-2">
+      At Ralphones, we believe quality healthcare is a right, not a privilege. Since 2014, we have been committed to improving lives by providing medicines that meet global pharmaceutical standards at prices that serve every Nigerian and African community.
+    </p>
+    <div class="mission-quote reveal reveal-delay-3">
+      <p>"We challenge ourselves daily — in pursuit of quality, affordable medicine that every patient can access."</p>
+      <cite>Greg Onuwabhagbe — Founder & CEO, Ralphones Pharmaceuticals</cite>
+    </div>
+  </div>
+  <div class="mission-visual">
+    <!-- Smaller version of the 3D art for the mission panel -->
+    <svg class="mission-art" viewBox="0 0 680 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="ms1" cx="38%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#4ECDC4"/>
+          <stop offset="30%" stop-color="#1A8B8A"/>
+          <stop offset="70%" stop-color="#0D5C7A"/>
+          <stop offset="100%" stop-color="#082D3F"/>
+        </radialGradient>
+        <radialGradient id="mss" cx="40%" cy="30%" r="55%">
+          <stop offset="0%" stop-color="#6BD4CC"/>
+          <stop offset="50%" stop-color="#2A9D8F"/>
+          <stop offset="100%" stop-color="#145C5A"/>
+        </radialGradient>
+        <radialGradient id="ms2" cx="42%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#7FDCD4"/>
+          <stop offset="25%" stop-color="#3BAF9F"/>
+          <stop offset="65%" stop-color="#0E7A8C"/>
+          <stop offset="100%" stop-color="#083040"/>
+        </radialGradient>
+        <radialGradient id="mrim" cx="75%" cy="75%" r="35%">
+          <stop offset="0%" stop-color="#A8E6CF" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#A8E6CF" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="md1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#D4F4F0" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#7FCCCA" stop-opacity="0.12"/>
+        </linearGradient>
+        <linearGradient id="md2" x1="0" y1="0" x2="1" y2="0.5">
+          <stop offset="0%" stop-color="#E8FAF8" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#A0D8D4" stop-opacity="0.2"/>
+        </linearGradient>
+        <linearGradient id="md3" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#CCF0EC" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#5BBCB4" stop-opacity="0.1"/>
+        </linearGradient>
+        <radialGradient id="msh" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#042A38" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#042A38" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="310" cy="310" rx="200" ry="190" fill="url(#msh)" opacity="0.7"/>
+      <ellipse cx="310" cy="280" rx="230" ry="220" fill="url(#md1)" stroke="#D0F0EC" stroke-width="1.5" stroke-opacity="0.7" transform="rotate(-12, 310, 280)"/>
+      <ellipse cx="280" cy="105" rx="62" ry="58" fill="url(#mss)" opacity="0.92"/>
+      <ellipse cx="330" cy="278" rx="175" ry="175" fill="url(#ms1)"/>
+      <ellipse cx="290" cy="218" rx="52" ry="38" fill="#5CE4DC" opacity="0.28" transform="rotate(-15, 290, 218)"/>
+      <ellipse cx="330" cy="278" rx="175" ry="175" fill="url(#mrim)" opacity="0.35"/>
+      <ellipse cx="310" cy="280" rx="230" ry="220" fill="url(#md1)" stroke="#E8FAF8" stroke-width="2" stroke-opacity="0.85" transform="rotate(-12, 310, 280)" opacity="0.45"/>
+      <ellipse cx="370" cy="455" rx="180" ry="28" fill="url(#md2)" stroke="#D8F5F2" stroke-width="1.5" stroke-opacity="0.8" transform="rotate(-8, 370, 455)"/>
+      <ellipse cx="375" cy="680" rx="220" ry="200" fill="url(#msh)" opacity="0.65"/>
+      <ellipse cx="370" cy="670" rx="250" ry="240" fill="url(#md3)" stroke="#C8EDEA" stroke-width="1.5" stroke-opacity="0.65" transform="rotate(10, 370, 670)"/>
+      <ellipse cx="370" cy="672" rx="200" ry="200" fill="url(#ms2)"/>
+      <ellipse cx="328" cy="608" rx="60" ry="44" fill="#5CE4DC" opacity="0.25" transform="rotate(-10, 328, 608)"/>
+      <ellipse cx="370" cy="672" rx="200" ry="200" fill="url(#mrim)" opacity="0.4"/>
+      <ellipse cx="370" cy="670" rx="250" ry="240" fill="url(#md3)" stroke="#DFF7F4" stroke-width="2" stroke-opacity="0.8" transform="rotate(10, 370, 670)" opacity="0.4"/>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <p class="section-eyebrow reveal">Pharmaceutical Range</p>
+      <h2 class="section-title reveal reveal-delay-1">
+        Products Engineered for <em>African</em> Health
+      </h2>
+    </div>
+    <a href="#" class="btn-ghost reveal reveal-delay-2">View All Products</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card featured reveal">
+      <div class="product-overlay"></div>
+      <div class="product-card-inner">
+        <div>
+          <span class="product-icon">🌿</span>
+          <p class="product-category">Women's Health</p>
+          <h3 class="product-name">Reproductive & Hormonal Wellness</h3>
+          <p class="product-desc">Supplements and formulations crafted specifically for African women — supporting reproductive health and daily vitality.</p>
+        </div>
+        <a href="#" class="product-link">Discover Range →</a>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-overlay"></div>
+      <div class="product-card-inner">
+        <div>
+          <span class="product-icon">🧒</span>
+          <p class="product-category">Paediatric Health</p>
+          <h3 class="product-name">Children's Nutrition & Growth</h3>
+          <p class="product-desc">Safe, effective supplements providing the nutritional foundation children need for healthy development.</p>
+        </div>
+        <a href="#" class="product-link">Discover Range →</a>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-overlay"></div>
+      <div class="product-card-inner">
+        <div>
+          <span class="product-icon">💊</span>
+          <p class="product-category">General Medicine</p>
+          <h3 class="product-name">OTC & Prescription Solutions</h3>
+          <p class="product-desc">A comprehensive portfolio of over-the-counter and prescription medicines meeting pharmaceutical-grade standards.</p>
+        </div>
+        <a href="#" class="product-link">Discover Range →</a>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-overlay"></div>
+      <div class="product-card-inner">
+        <div>
+          <span class="product-icon">🫀</span>
+          <p class="product-category">Chronic Care</p>
+          <h3 class="product-name">Disease Prevention & Management</h3>
+          <p class="product-desc">Targeted treatments developed for Africa's unique health challenges — from tropical diseases to chronic conditions.</p>
+        </div>
+        <a href="#" class="product-link">Discover Range →</a>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-overlay"></div>
+      <div class="product-card-inner">
+        <div>
+          <span class="product-icon">🌍</span>
+          <p class="product-category">Community Health</p>
+          <h3 class="product-name">Accessible Family Wellness</h3>
+          <p class="product-desc">Whole-family healthcare products delivered to your door — affordable, safe, and effective for every household.</p>
+        </div>
+        <a href="#" class="product-link">Discover Range →</a>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-overlay"></div>
+      <div class="product-card-inner">
+        <div>
+          <span class="product-icon">🤝</span>
+          <p class="product-category">B2B Partnerships</p>
+          <h3 class="product-name">Pharmacy & Hospital Supply</h3>
+          <p class="product-desc">Reliable supply chain partnerships for pharmacies, clinics and healthcare systems requiring consistent product access.</p>
+        </div>
+        <a href="#" class="product-link">Partner With Us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VALUES -->
+<section class="values" id="values">
+  <p class="section-eyebrow reveal">Core Values</p>
+  <h2 class="section-title reveal reveal-delay-1">What We <em>Stand</em> For</h2>
+  <div class="values-grid">
+    <div class="value-item reveal">
+      <span class="value-num">01</span>
+      <h3 class="value-title">Integrity</h3>
+      <p class="value-body">Every decision we make is grounded in honesty and ethical practice. Our patients and partners trust us because we never compromise.</p>
+    </div>
+    <div class="value-item reveal reveal-delay-1">
+      <span class="value-num">02</span>
+      <h3 class="value-title">Quality</h3>
+      <p class="value-body">Pharmaceutical-grade standards in every product. We believe affordability should never mean a compromise on efficacy or safety.</p>
+    </div>
+    <div class="value-item reveal reveal-delay-2">
+      <span class="value-num">03</span>
+      <h3 class="value-title">Collaboration</h3>
+      <p class="value-body">Strong partnerships with healthcare practitioners help us understand patient needs at the deepest level and deliver better outcomes.</p>
+    </div>
+    <div class="value-item reveal reveal-delay-3">
+      <span class="value-num">04</span>
+      <h3 class="value-title">Curiosity</h3>
+      <p class="value-body">Innovation drives everything. We continuously seek better formulations, better access, and better ways to serve the communities around us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <p class="section-eyebrow reveal">Partner Voices</p>
+  <h2 class="section-title reveal reveal-delay-1">Trusted by Those Who <em>Care</em> Most</h2>
+  <div class="testimonials-track">
+    <div class="testimonial reveal">
+      <span class="testimonial-stars">★★★★★</span>
+      <p class="testimonial-quote">"Ralphones consistently delivers quality pharmaceutical products at competitive prices. Their unique formulations help us provide better patient outcomes every day."</p>
+      <div class="testimonial-author">
+        <span class="author-name">Dr. Gregory Ayotunde</span>
+        <span class="author-role">Medical Director, Abuja</span>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-delay-1">
+      <span class="testimonial-stars">★★★★★</span>
+      <p class="testimonial-quote">"I've been using Ralphones supplements for my family for over two years. The quality is excellent and the prices are fair. I trust them completely with my children's health."</p>
+      <div class="testimonial-author">
+        <span class="author-name">Mrs. Nkechi Obinna</span>
+        <span class="author-role">Mother of 3, Abuja</span>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-delay-2">
+      <span class="testimonial-stars">★★★★★</span>
+      <p class="testimonial-quote">"As a pharmacy owner, I need reliable suppliers. Ralphones' service and product quality have made them our preferred partner for both prescription and OTC products."</p>
+      <div class="testimonial-author">
+        <span class="author-name">Pharmacy Owner</span>
+        <span class="author-role">Retail Healthcare Partner, Lagos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <!-- Ghost art behind CTA -->
+  <svg class="cta-band-art" viewBox="0 0 680 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="cs1" cx="38%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#4ECDC4"/>
+        <stop offset="100%" stop-color="#082D3F"/>
+      </radialGradient>
+      <radialGradient id="cs2" cx="42%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#7FDCD4"/>
+        <stop offset="100%" stop-color="#083040"/>
+      </radialGradient>
+      <linearGradient id="cd1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#D4F4F0" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#7FCCCA" stop-opacity="0.05"/>
+      </linearGradient>
+      <linearGradient id="cd3" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#CCF0EC" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#5BBCB4" stop-opacity="0.05"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="310" cy="280" rx="230" ry="220" fill="url(#cd1)" stroke="#D0F0EC" stroke-width="1" stroke-opacity="0.5" transform="rotate(-12, 310, 280)"/>
+    <ellipse cx="330" cy="278" rx="175" ry="175" fill="url(#cs1)"/>
+    <ellipse cx="370" cy="670" rx="250" ry="240" fill="url(#cd3)" stroke="#C8EDEA" stroke-width="1" stroke-opacity="0.4" transform="rotate(10, 370, 670)"/>
+    <ellipse cx="370" cy="672" rx="200" ry="200" fill="url(#cs2)"/>
+  </svg>
+  <h2 class="cta-band-title reveal">
+    Ready to <em>Partner</em> with Africa's<br>Healthcare Innovator?
+  </h2>
+  <div class="cta-band-actions reveal reveal-delay-1">
+    <a href="mailto:info@ralphonespharma.com" class="btn-dark">Get In Touch</a>
+    <a href="#products" class="btn-outline-dark">Browse Products</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">Ral<span>phones</span></span>
+      <p class="footer-tagline">Committed to improving lives by providing quality, affordable, and accessible medicines to patients across Africa.</p>
+      <p class="footer-address">
+        1, Ralphones Lane, Irawo Bus Stop<br>
+        Ikorodu Lagos Road, Lagos<br>
+        Lagos State, Nigeria
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Women's Health</a></li>
+        <li><a href="#">Paediatric Range</a></li>
+        <li><a href="#">General Medicine</a></li>
+        <li><a href="#">Chronic Care</a></li>
+        <li><a href="#">Community Wellness</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Leadership</a></li>
+        <li><a href="#">Partnerships</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">News</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://ralphonespharma.com" target="_blank">ralphonespharma.com</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Ralphones Pharmaceutical Company Limited. RC-1226648. All rights reserved.</p>
+    <p class="footer-reg">Incorporated November 23, 2014 · Lagos, Nigeria</p>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width='16px'; cursor.style.height='16px'; ring.style.width='56px'; ring.style.height='56px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width='10px'; cursor.style.height='10px'; ring.style.width='36px'; ring.style.height='36px'; });
+  });
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
